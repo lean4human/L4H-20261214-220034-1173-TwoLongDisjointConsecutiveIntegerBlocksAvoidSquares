@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both closed intervals are nonempty because their respective lengths are positive. A length of one is allowed when k = 1.",
+      "clause": "two-blocks",
+      "conclusion": "The single outer multiplication of the two block products is exactly the specialization of the outer product in (9) to r = 2.",
+      "definitions": "The two parenthesized products have upper limits k₁ and k₂. In Lean each is the product of the elements of its own Finset.Icc.",
+      "dependencies": "The equivalence uses the inclusive natural-number interval Finset.Icc and its product with the identity function, supplied through Mathlib.",
+      "hypotheses": "Each length is at least the common positive k and the first block ends before the first term of the second block.",
+      "nonvacuity": "For every positive k, offsets 1 and k + 1 with lengths k and k produce two adjacent admissible intervals.",
+      "quantifiers": "Erdős fixes the outer block count at two in the sentence following (9). Under the single cutoff both offsets, both lengths and the positive root range independently subject to the guards.",
+      "scope_and_credit": "The outer count comes from Erdős’s explicit sentence on printed page 28, PDF page 4. Bloom’s E930 index describes the general problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k₁ = k or k₂ = k is included. A length can increase independently of the other, and the threshold itself may be any positive integer.",
+      "clause": "one-threshold",
+      "conclusion": "After choosing one k the inequality with x² must hold for every admissible choice, including unequal lengths and arbitrarily large offsets.",
+      "definitions": "A block with offset nᵢ and upper index kᵢ has exactly kᵢ terms. Both k ≤ k₁ and k ≤ k₂ express min(k₁,k₂) ≥ k.",
+      "dependencies": "Transitivity of the natural-number order supplies the positivity of each length from k > 0. No separate length-positivity premise is needed.",
+      "hypotheses": "The same k is compared with each of the two independent lengths. Together with 0 < k these inequalities imply 0 < k₁ and 0 < k₂.",
+      "nonvacuity": "Every proposed k permits lengths k and k, or k and k + 1. Offsets n₁ = 1 and n₂ = k + 1 make both choices admissible.",
+      "quantifiers": "The existential positive k precedes the universal choice of both offsets, both lengths and the root. Its only fixed parameters are the selected count and exponent.",
+      "scope_and_credit": "This is the common variable lower bound introduced immediately before Erdős’s (9). E363 uses a fixed minimum of four in its index statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset n₁ = 1 includes first term 2. Starting a block at 1 would require offset 0, which the source and frozen target exclude.",
+      "clause": "positive-offsets",
+      "conclusion": "The offset and closed-interval descriptions represent the same blocks, with the inverse offset equal to the first term minus one.",
+      "definitions": "Offset nᵢ parametrizes the first term nᵢ + 1. The first term is therefore at least two and every term in that interval is positive.",
+      "dependencies": "The parameter conversion uses only arithmetic of natural numbers and inclusive Finset.Icc endpoints, without a bibliographic lemma.",
+      "hypotheses": "The paper’s positive-integer condition is applied to both offsets. A natural-number offset of zero does not satisfy the Lean guard.",
+      "nonvacuity": "For each k ≥ 1 the first block may start at 2, with the second beginning at k + 2 and both lengths equal to k.",
+      "quantifiers": "The natural-number offsets are universally quantified under the positive guards 0 < n₁ and 0 < n₂, for every admissible length and root.",
+      "scope_and_credit": "Printed page 28 requires positive integers. The separately cited pinned Formal Conjectures E930 definition permits a first term of one and addresses all powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n₁ + k₁ = n₂ the intervals are adjacent. If n₁ + k₁ = n₂ + 1 they share an endpoint and fail the stated guard.",
+      "clause": "disjoint-endpoints",
+      "conclusion": "The sets have no common integer, including at the endpoints. The order condition represents all disjoint pairs up to relabeling.",
+      "definitions": "The first closed interval ends at n₁ + k₁ and the second starts at n₂ + 1. The guard n₁ + k₁ ≤ n₂ is equivalent to strict ordering of those endpoints.",
+      "dependencies": "The endpoint equivalence uses the discreteness of the natural-number order. Relabeling the blocks uses commutativity of multiplication.",
+      "hypotheses": "The intervals are nonempty and are listed left to right. Ordering an unordered disjoint pair by its first terms preserves each length and the product.",
+      "nonvacuity": "For k ≥ 1, n₁ = 1, k₁ = k and n₂ = k + 1 attain the weak offset inequality with equality and give disjoint consecutive blocks.",
+      "quantifiers": "Every placement of the two positive-offset blocks is considered in increasing order of position, for each pair of allowed lengths.",
+      "scope_and_credit": "The adjacent-block condition comes from (9). The original block-length subscript kⱼ is read as kᵢ in line with the outer block index and the product over j.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x = 1 is admitted by the root guard. A negative integer root has the same square as its positive absolute value.",
+      "clause": "square",
+      "conclusion": "The written question asks whether equality with x squared is impossible under the hypotheses. The Lean conclusion records the corresponding inequality.",
+      "definitions": "For each i the bijection j ↦ nᵢ + j identifies the indices 1 through kᵢ with the elements of the corresponding inclusive Finset.Icc.",
+      "dependencies": "The product comparison uses the Finset product with identity factors and the natural-number power x ^ 2, with no dependence on any proof of the general conjecture.",
+      "hypotheses": "x is positive. Since the block lengths and all factors are positive, the product is positive, and a zero root cannot satisfy the equality.",
+      "nonvacuity": "The length-four blocks [33,36] and [1680,1683] have product 3361826160². This is an admissible square at every positive threshold up to four.",
+      "quantifiers": "For any admissible two blocks, every positive natural number x is a candidate root under the universal quantifier. The exponent is fixed at two.",
+      "scope_and_credit": "Erdős fixes ℓ = 2 immediately after (9). Bauer and Bennett record the two length-four blocks in section 4 as a fixed-length example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An example with smaller block length L eliminates exactly the positive thresholds through L from consideration based on that example alone.",
+      "clause": "disproof",
+      "conclusion": "A proof gives a uniform cutoff with no squares above or at it. A disproof gives a square example for every requested cutoff.",
+      "definitions": "The family of square examples must have unbounded min(k₁,k₂). Both the block count and the exponent remain equal to two in every example.",
+      "dependencies": "This reading uses classical quantifier negation and the negation of an implication with conjunctive guards, applied to the frozen proposition.",
+      "hypotheses": "At each requested cutoff the witness has positive offsets and root, both lengths at least that cutoff, and n₁ + k₁ ≤ n₂.",
+      "nonvacuity": "The verified length-four example eliminates thresholds through four. Repeating placements with the same lengths would still leave all larger thresholds undecided.",
+      "quantifiers": "Classically, negating the outer existence is equivalent to requiring, for every k > 0, some positive n₁,n₂,k₁,k₂,x meeting the guards and the equality.",
+      "scope_and_credit": "E363’s index asks for finite total collections with lengths at least four. Tengely and Ulas restate the fixed block-count and fixed length-tuple version. Infinite families with other block counts or fixed lengths cannot supply the required unbounded two-block witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "008d93c601e27cef8e5704b0d79a3b78aee25158da70abc0fe25849a6e546a54",
+  "repository": "lean4human/L4H-20261214-220034-1173-TwoLongDisjointConsecutiveIntegerBlocksAvoidSquares",
+  "reviewer_operation": "site-review-8QnuRomO3gxFiAx49AhKxVfWecHzs0RWoKGfjFNCC18",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Printed page 28 first introduces one cutoff with “For every r there is a k so that”, then asks for no positive-integer solution to (9), and explicitly singles out r = ℓ = 2. With the printed inner-bound subscript read using the outer block index, expansion gives precisely the two products, both length bounds, and the ordered disjointness guard. Each positivity condition is represented directly or follows from the positive cutoff. The endpoint map and order normalization work in both directions and preserve the product. The two readings of the answer are the frozen proposition and its classical negation, which requires unbounded minimum length. Manuscript lines 5–7, 15, 33–35, 39, 47 and 51 and Target.lean lines 3–9 cover these clauses. The related fixed minimum four and fixed-length finiteness questions are documented separately in the saved citations.",
+  "source_digest": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf",
+  "target_id": "proposition"
+}

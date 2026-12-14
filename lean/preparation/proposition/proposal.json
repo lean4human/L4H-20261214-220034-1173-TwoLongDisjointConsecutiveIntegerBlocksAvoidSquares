@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$\\left(\\prod_{j=1}^{k_1}(n_1+j)\\right)\\left(\\prod_{j=1}^{k_2}(n_2+j)\\right)=x^2.$$",
+      "id": "two-blocks",
+      "lean_fragment": "      (Finset.Icc (n₁ + 1) (n₁ + k₁)).prod (fun m => m) *\n        (Finset.Icc (n₂ + 1) (n₂ + k₂)).prod (fun m => m) ≠ x ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a positive integer $k$ such that for every choice of positive integers $n_1,n_2,k_1,k_2,x$ with $k_1,k_2\\ge k$ and $n_1+k_1\\le n_2$, the following equality is impossible?",
+      "id": "one-threshold",
+      "lean_fragment": "∃ k : ℕ, 0 < k ∧\n  ∀ (n₁ n₂ k₁ k₂ x : ℕ),\n    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two closed intervals are $[n_1+1,n_1+k_1]$ and $[n_2+1,n_2+k_2]$. Their first terms are at least $2$.",
+      "id": "positive-offsets",
+      "lean_fragment": "  ∀ (n₁ n₂ k₁ k₂ x : ℕ),\n    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two closed intervals are $[n_1+1,n_1+k_1]$ and $[n_2+1,n_2+k_2]$. Their first terms are at least $2$. The inequality $n_1+k_1\\le n_2$ permits consecutive blocks with no gap.",
+      "id": "disjoint-endpoints",
+      "lean_fragment": "    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →\n      (Finset.Icc (n₁ + 1) (n₁ + k₁)).prod (fun m => m) *\n        (Finset.Icc (n₂ + 1) (n₂ + k₂)).prod (fun m => m) ≠ x ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在正整数 $k$，使得对于任意正整数 $n_1,n_2,k_1,k_2,x$，只要 $k_1,k_2\\ge k$ 且 $n_1+k_1\\le n_2$，下列等式就不成立？\n\n$$\\left(\\prod_{j=1}^{k_1}(n_1+j)\\right)\\left(\\prod_{j=1}^{k_2}(n_2+j)\\right)=x^2.$$",
+      "id": "square",
+      "lean_fragment": "  ∀ (n₁ n₂ k₁ k₂ x : ℕ),\n    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →\n      (Finset.Icc (n₁ + 1) (n₁ + k₁)).prod (fun m => m) *\n        (Finset.Icc (n₂ + 1) (n₂ + k₂)).prod (fun m => m) ≠ x ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A proof supplies a single lower bound on both lengths that rules out every square. A disproof supplies two disjoint blocks whose product is a square for every requested lower bound on both lengths.",
+      "id": "disproof",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\n∃ k : ℕ, 0 < k ∧\n  ∀ (n₁ n₂ k₁ k₂ x : ℕ),\n    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →\n      (Finset.Icc (n₁ + 1) (n₁ + k₁)).prod (fun m => m) *\n        (Finset.Icc (n₂ + 1) (n₂ + k₂)).prod (fun m => m) ≠ x ^ 2\n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the explicitly posed square case as a single proposition. A proof supplies a common positive lower bound on both block lengths, and a disproof supplies a square for every proposed lower bound.",
+      "credit": "Paul Erdős posed the two-block square case in the 1976 proceedings. Skałba records K. R. S. Sastry’s construction for two length-three blocks. Bauer and Bennett give fixed-length examples and families, and Luca and Walsh and Tengely give restricted results for two blocks of length four.",
+      "motivation": "Erdős and Selfridge settled the single-block perfect-power problem. Erdős singled out the square case for two disjoint blocks when asking whether a common length bound could exclude perfect powers.",
+      "statement": "Does there exist a positive integer $k$ such that for every choice of positive integers $n_1,n_2,k_1,k_2,x$ with $k_1,k_2\\ge k$ and $n_1+k_1\\le n_2$, the following equality is impossible?\n\n$$\\left(\\prod_{j=1}^{k_1}(n_1+j)\\right)\\left(\\prod_{j=1}^{k_2}(n_2+j)\\right)=x^2.$$",
+      "title": "Squares from Two Disjoint Blocks of Consecutive Integers (Erdős Problem 930)"
+    },
+    "zh": {
+      "contribution": "将原刊明确提出的两段平方情形写成一个闭合命题。证明给出两段共用的正整数长度下限，否证为每个指定下限提供平方例。",
+      "credit": "Paul Erdős 在 1976 年出版的论文集中提出两段平方情形。Skałba 记载 K. R. S. Sastry 的两段长三构造。Bauer 与 Bennett 给出固定段长的例子和无限族，Luca 与 Walsh 以及 Tengely 对两段长四给出部分结果。",
+      "motivation": "Erdős 与 Selfridge 已解决单段连续整数乘积为完全幂的问题。Erdős 继而询问统一的段长下限能否排除完全幂，并点名两段乘积为平方的情形。",
+      "statement": "是否存在正整数 $k$，使得对于任意正整数 $n_1,n_2,k_1,k_2,x$，只要 $k_1,k_2\\ge k$ 且 $n_1+k_1\\le n_2$，下列等式就不成立？\n\n$$\\left(\\prod_{j=1}^{k_1}(n_1+j)\\right)\\left(\\prod_{j=1}^{k_2}(n_2+j)\\right)=x^2.$$",
+      "title": "两段不交连续整数的平方乘积（Erdős 问题 930）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-220034-1173-TwoLongDisjointConsecutiveIntegerBlocksAvoidSquares",
+  "review_scope": {
+    "boundary_cases": "Length equality with the common cutoff is admitted. Offset equality n₁ + k₁ = n₂ gives adjacent blocks without a shared term. The first block can start at 2 and x can be 1.",
+    "correspondence": {
+      "conclusion": "The product of the two block products is unequal to x² for every allowed root. The classical negation asserts a witnessing pair of blocks and a positive square root at every positive cutoff.",
+      "correspondence": "The question in manuscript lines 5–7 and 33–35, with endpoint details in lines 15 and 39, is the fixed r = ℓ = 2 reading of (9). Target.lean lines 3–9 encode the affirmative proposition and allow its negation to answer the same question.",
+      "definitions": "Block i is the set of consecutive terms from nᵢ + 1 through nᵢ + kᵢ inclusive. The index map j ↦ nᵢ + j identifies its finite product with the corresponding Finset.Icc product. The outer product contains two factors.",
+      "hypotheses": "A single positive k precedes the universally quantified offsets, lengths, and root. Both offsets and the root are positive, both lengths are at least k, and disjointness in order is given by n₁ + k₁ ≤ n₂.",
+      "reviewer": "site-review-8QnuRomO3gxFiAx49AhKxVfWecHzs0RWoKGfjFNCC18",
+      "scope": "This review concerns the source’s two-block square question. Bloom’s E930 gives the general perfect-power question. E363 fixes a minimum of four and asks a finiteness question, with a related fixed-length formulation in the literature.",
+      "source_statement": "Paul Erdős, printed p. 28, PDF page 4, the introduction to (9), the positive-integer condition, and the sentence “I can not even prove it for r = ℓ = 2.” The three length subscripts printed as j are read as i, the outer block index."
+    },
+    "dependencies": "The target imports Mathlib and uses natural-number arithmetic, Finset.Icc, finite products, and powers. The correspondence was checked statically from the frozen files. The separate sources and pinned Formal Conjectures file give context for scope and credit.",
+    "domains": "All parameters are natural numbers with the positive guards specified by (9). The length guards imply positive lengths. Positivity of the offsets makes each first term at least two.",
+    "nonvacuity": "For any k ≥ 1 take n₁ = 1, n₂ = k + 1, k₁ = k₂ = k, and x = 1 to satisfy the guards. A genuine square is obtained at k = 4 from blocks [33,36] and [1680,1683] with root 3361826160.",
+    "preparer": "site-publication-45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
+    "reviewer": "site-review-8QnuRomO3gxFiAx49AhKxVfWecHzs0RWoKGfjFNCC18",
+    "source_sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf",
+    "target_digest": "65d657a426b3d1ac49fea2e943bc425927fb506245181daceb736a02f95d9976"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 28, PDF page 4, equation (9) and the sentence immediately afterward singling out two blocks and exponent two.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős explicitly posed the two-block square case. K. R. S. Sastry’s construction, recorded by Mariusz Skałba, treats two length-three blocks. Mark Bauer and Michael A. Bennett give further fixed-length results and record the square from two length-four blocks. Florian Luca and P. G. Walsh and Szabolcs Tengely establish restricted results for two length-four blocks.",
+    "revision": "45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
+    "sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf"
+  },
+  "source_digest": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf",
+  "sources": {
+    "README.md": {
+      "sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ k : ℕ, 0 < k ∧\n  ∀ (n₁ n₂ k₁ k₂ x : ℕ),\n    0 < n₁ → 0 < n₂ → k ≤ k₁ → k ≤ k₂ → n₁ + k₁ ≤ n₂ → 0 < x →\n      (Finset.Icc (n₁ + 1) (n₁ + k₁)).prod (fun m => m) *\n        (Finset.Icc (n₂ + 1) (n₂ + k₂)).prod (fun m => m) ≠ x ^ 2\n)\n",
+    "state": "preparing",
+    "target_digest": "65d657a426b3d1ac49fea2e943bc425927fb506245181daceb736a02f95d9976"
+  },
+  "target_id": "proposition"
+}
