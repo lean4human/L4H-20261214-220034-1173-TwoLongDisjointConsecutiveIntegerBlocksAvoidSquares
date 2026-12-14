@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "65d657a426b3d1ac49fea2e943bc425927fb506245181daceb736a02f95d9976",
-      "source": {
-        "revision": "45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
-        "path": "README.md",
-        "sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 28, PDF page 4, equation (9) and the sentence immediately afterward singling out two blocks and exponent two.",
-        "prior_credit": "Paul Erdős explicitly posed the two-block square case. K. R. S. Sastry’s construction, recorded by Mariusz Skałba, treats two length-three blocks. Mark Bauer and Michael A. Bennett give further fixed-length results and record the square from two length-four blocks. Florian Luca and P. G. Walsh and Szabolcs Tengely establish restricted results for two length-four blocks."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a positive integer $k$ such that for every choice of positive integers $n_1,n_2,k_1,k_2,x$ with $k_1,k_2\\ge k$ and $n_1+k_1\\le n_2$, the following equality is impossible?\n\n$$\\left(\\prod_{j=1}^{k_1}(n_1+j)\\right)\\left(\\prod_{j=1}^{k_2}(n_2+j)\\right)=x^2.$$",
@@ -35,7 +23,43 @@
           "title": "两段不交连续整数的平方乘积（Erdős 问题 930）",
           "value": "证明须给出一个同时适用于两段的长度下限，并排除所有平方。否证须在任意指定的共同长度下限下，给出两段乘积为平方的不交区间。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Length equality with the common cutoff is admitted. Offset equality n₁ + k₁ = n₂ gives adjacent blocks without a shared term. The first block can start at 2 and x can be 1.",
+        "correspondence": {
+          "conclusion": "The product of the two block products is unequal to x² for every allowed root. The classical negation asserts a witnessing pair of blocks and a positive square root at every positive cutoff.",
+          "correspondence": "The question in manuscript lines 5–7 and 33–35, with endpoint details in lines 15 and 39, is the fixed r = ℓ = 2 reading of (9). Target.lean lines 3–9 encode the affirmative proposition and allow its negation to answer the same question.",
+          "definitions": "Block i is the set of consecutive terms from nᵢ + 1 through nᵢ + kᵢ inclusive. The index map j ↦ nᵢ + j identifies its finite product with the corresponding Finset.Icc product. The outer product contains two factors.",
+          "hypotheses": "A single positive k precedes the universally quantified offsets, lengths, and root. Both offsets and the root are positive, both lengths are at least k, and disjointness in order is given by n₁ + k₁ ≤ n₂.",
+          "reviewer": "site-review-8QnuRomO3gxFiAx49AhKxVfWecHzs0RWoKGfjFNCC18",
+          "scope": "This review concerns the source’s two-block square question. Bloom’s E930 gives the general perfect-power question. E363 fixes a minimum of four and asks a finiteness question, with a related fixed-length formulation in the literature.",
+          "source_statement": "Paul Erdős, printed p. 28, PDF page 4, the introduction to (9), the positive-integer condition, and the sentence “I can not even prove it for r = ℓ = 2.” The three length subscripts printed as j are read as i, the outer block index."
+        },
+        "dependencies": "The target imports Mathlib and uses natural-number arithmetic, Finset.Icc, finite products, and powers. The correspondence was checked statically from the frozen files. The separate sources and pinned Formal Conjectures file give context for scope and credit.",
+        "domains": "All parameters are natural numbers with the positive guards specified by (9). The length guards imply positive lengths. Positivity of the offsets makes each first term at least two.",
+        "evidence": {
+          "audit_sha256": "3a89a584d06869f01448bc10a6acbfa7f1499e5b44d7733312c32cc4af44227b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "008d93c601e27cef8e5704b0d79a3b78aee25158da70abc0fe25849a6e546a54"
+        },
+        "nonvacuity": "For any k ≥ 1 take n₁ = 1, n₂ = k + 1, k₁ = k₂ = k, and x = 1 to satisfy the guards. A genuine square is obtained at k = 4 from blocks [33,36] and [1680,1683] with root 3361826160.",
+        "preparer": "site-publication-45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
+        "reviewer": "site-review-8QnuRomO3gxFiAx49AhKxVfWecHzs0RWoKGfjFNCC18",
+        "source_sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf",
+        "target_digest": "65d657a426b3d1ac49fea2e943bc425927fb506245181daceb736a02f95d9976"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 28, PDF page 4, equation (9) and the sentence immediately afterward singling out two blocks and exponent two.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős explicitly posed the two-block square case. K. R. S. Sastry’s construction, recorded by Mariusz Skałba, treats two length-three blocks. Mark Bauer and Michael A. Bennett give further fixed-length results and record the square from two length-four blocks. Florian Luca and P. G. Walsh and Szabolcs Tengely establish restricted results for two length-four blocks.",
+        "revision": "45d35d588617fcc5b777d34c0f633eb6f2ac2fd1",
+        "sha256": "cfb00c4192e288b2577a34d2af5f150910632b146c0d018dce91e93a621fa0cf"
+      },
+      "state": "ready",
+      "target_digest": "65d657a426b3d1ac49fea2e943bc425927fb506245181daceb736a02f95d9976"
     }
   }
 }
